@@ -2,10 +2,11 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Replace this bootstrap rule with authenticated partner rules before production.
-    // Keeping the default closed prevents accidental public exposure of shop data.
+    // Simple two-partner demo access: Firebase anonymous auth is required,
+    // while the visible app login remains username + password.
+    // Tighten these rules before storing sensitive customer or payment data.
     match /{document=**} {
-      allow read, write: if false;
+      allow read, write: if request.auth != null;
     }
   }
 }

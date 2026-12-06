@@ -8,6 +8,7 @@ async function connectDb(){
     const cfg=window.FIREBASE_CONFIG;
     if(!cfg.apiKey||!cfg.projectId)return null;
     firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);
+    if(!firebase.auth().currentUser)await firebase.auth().signInAnonymously();
     return firebase.firestore();
   }catch(e){
     console.error('Firebase connection failed',e);
