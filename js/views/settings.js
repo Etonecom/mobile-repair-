@@ -12,7 +12,7 @@ function rxDraw(){
 }
 function setView(){
   if(!$('#rn')){
-    $('#body').innerHTML=`<div class="card"><h2>ቋሚ ወጪ (ኪራይ ወዘተ)</h2><p class="mu">በየቀኑ፣ በየሳምንቱ ወይም በየወሩ ራሱ ይመዘገባል (የሁለታችሁም የጋራ)። ገና ካልተስማማችሁ ባዶ ተውት።</p><div id="rl"></div>
+    $('#body').innerHTML=`<div class="card"><h2>ቋሚ ወጪ (ኪራይ ወዘተ)</h2><p class="mu"> እንደተሞላው በየቀኑ፣ በየሳምንቱ ወይም በየወሩ ራሱ ይመዘገባል </p><div id="rl"></div>
     <input id="rn" placeholder="ስም (ለምሳሌ፦ ኪራይ)"><input id="ra" type="number" inputmode="decimal" placeholder="መጠን (በአንድ ጊዜ)">
     <div class="seg" style="margin-bottom:12px"><button data-f="d">በየቀኑ</button><button data-f="w">በየሳምንቱ</button><button data-f="m">በየወሩ</button></div>
     <div id="rx"></div><div class="err" id="err"></div><div class="row"><button class="w" id="radd">${ic('plus',16)} ጨምር</button><button class="g" id="rcx" style="display:none">ተው</button></div></div>
