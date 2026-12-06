@@ -16,9 +16,10 @@ function setView(){
     <input id="rn" placeholder="ስም (ለምሳሌ፦ ኪራይ)"><input id="ra" type="number" inputmode="decimal" placeholder="መጠን (በአንድ ጊዜ)">
     <div class="seg" style="margin-bottom:12px"><button data-f="d">በየቀኑ</button><button data-f="w">በየሳምንቱ</button><button data-f="m">በየወሩ</button></div>
     <div id="rx"></div><div class="err" id="err"></div><div class="row"><button class="w" id="radd">${ic('plus',16)} ጨምር</button><button class="g" id="rcx" style="display:none">ተው</button></div></div>
-    <div class="card"><h2>የእኔ Passcode</h2><p class="mu">የ ${esc(me)} account passcode ብቻ ይቀየራል።</p>
-    <input id="np1" type="password" inputmode="numeric" placeholder="አዲስ passcode"><input id="np2" type="password" inputmode="numeric" placeholder="አዲስ passcode እንደገና">
+    <div class="card"><h2>የእኔ Passcode</h2><p class="mu">መጀመሪያ የድሮውን passcode አረጋግጥ፣ ከዚያ አዲስ ምረጥ።</p>
+    <input id="op" type="password" inputmode="numeric" placeholder="የድሮው passcode"><input id="np1" type="password" inputmode="numeric" placeholder="አዲስ passcode"><input id="np2" type="password" inputmode="numeric" placeholder="አዲስ passcode እንደገና">
     <div class="err" id="err2"></div><button class="w" id="pc">ቀይር</button></div>`;
+    $('#body').insertAdjacentHTML('beforeend','<div class="card about-card"><h2>'+ic('wrench',16)+' ስለ A and M Mobile Repair</h2><p class="mu">የስልክ ጥገና ሱቅ የገቢና ወጪ መመዝገቢያ። ውሂቡ Firebase Firestore ላይ ይቀመጣል።</p><p class="credit inline-credit">Developed by <b>One Tech</b></p></div>');
     document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{rf=b.dataset.f;rxDraw()});
     const reset=()=>{rEdit=null;rdv='';rskip=[];$('#rn').value='';$('#ra').value='';$('#radd').textContent='ጨምር';$('#rcx').style.display='none';rxDraw()};
     $('#rcx').onclick=reset;
@@ -31,11 +32,14 @@ function setView(){
       try{await db.doc('shop/recurring').set({items,applied:{}});say('');reset()}catch(e){say('አልተመዘገበም')}
     };
     $('#pc').onclick=async()=>{
-      const e2=$('#err2'),p=V('#np1');
+      const e2=$('#err2'),oldp=V('#op'),p=V('#np1');
+      if(!oldp)return e2.textContent='የድሮው passcode ሙላ';
       if(p.length<4)return e2.textContent='ቢያንስ 4 ቁጥር';
       if(p!==V('#np2'))return e2.textContent='አይመሳሰሉም';
+      const current=await db.doc('users/'+uid).get(),currentHash=current.exists?current.data().hash:ls('sh_hash');
+      if(await hash(oldp)!==currentHash)return e2.textContent='የድሮው passcode ትክክል አይደለም';
       const h=await hash(p),old=ls('sh_hash');ls('sh_hash',h);
-      try{await db.doc('users/'+uid).update({hash:h});e2.style.color='var(--inc)';e2.textContent='ተቀይሯል';$('#np1').value='';$('#np2').value=''}catch(x){ls('sh_hash',old);e2.style.color='';e2.textContent='አልተቀየረም'}
+      try{await db.doc('users/'+uid).update({hash:h});e2.style.color='var(--inc)';e2.textContent='ተቀይሯል';$('#op').value='';$('#np1').value='';$('#np2').value=''}catch(x){ls('sh_hash',old);e2.style.color='';e2.textContent='አልተቀየረም'}
     };
     rxDraw();
   }

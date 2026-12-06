@@ -1,7 +1,7 @@
 /* App shell: start-up, live subscriptions, layout, tab router */
 
 async function init(){
-  app.innerHTML='<div class="splash"><div class="mk" style="width:48px;height:48px;font-size:17px">AM</div><div class="spin"></div></div>';
+  app.innerHTML=`<div class="splash">${mark()}<div class="spin"></div></div>`;
   db=await connectDb();
   if(!db){app.innerHTML=hero('')+'<div class="card"><h2>Firebase አልተገናኘም</h2><p class="mu">js/firebase-config.js ውስጥ የFirebase project configuration ሙላ፣ ከዚያም Firestore አንቃ።</p></div>';return}
   const k=ls('sh_uid'),h=ls('sh_hash');
@@ -16,13 +16,13 @@ function enter(){
 }
 function buildMain(){
   const ini=esc(([...me][0]||'?').toUpperCase());
-  app.innerHTML=`<div class="shell"><aside class="side"><div class="brand"><div class="mk">AM</div><div><b>A and M</b><span>Mobile Repair</span></div></div>
+  app.innerHTML=`<div class="shell"><aside class="side"><div class="brand">${mark()}<div><b>A and M</b><span>Mobile Repair</span></div></div>
   <nav class="nav" id="tabs"><button data-t="today">${ic('cal',20)}<span>ዛሬ</span></button><button data-t="rep">${ic('chart',20)}<span>ሪፖርት</span></button><button data-t="find">${ic('search',20)}<span>ፍለጋ</span></button><button data-t="set">${ic('set',20)}<span>ቅንብር</span></button></nav>
   <div class="who"><div class="av">${ini}</div><div class="wn"><b>${esc(me)}</b><span>የእኔ account</span></div><button class="x js-out" aria-label="ውጣ">${ic('out',18)}</button></div></aside>
-  <main class="main"><header class="top"><div class="brand"><div class="mk">AM</div><div><b>A and M</b><span>Mobile Repair</span></div></div><div class="row2"><span class="avs">${esc(me)}</span><button class="x js-out" aria-label="ውጣ">${ic('out',18)}</button></div></header>
+  <main class="main"><header class="top"><div class="brand">${mark()}<div><b>A and M</b><span>Mobile Repair</span></div></div><div class="row2"><span class="avs">${esc(me)}</span><button class="x js-out" aria-label="ውጣ">${ic('out',18)}</button></div></header>
   <div class="ph"><h1 id="pt"></h1></div>
   <div class="datebar" id="nav"><button id="pv" aria-label="ቀዳሚ ቀን">${ic('l')}</button><div id="dl"></div><button id="nx" aria-label="ቀጣይ ቀን">${ic('r')}</button></div>
-  <div id="rem"></div><div id="body"></div></main><div id="bar"></div></div>`;
+  <div id="rem"></div><div id="body"></div>${credit()}</main><div id="bar"></div></div>`;
   document.querySelectorAll('.js-out').forEach(b=>b.onclick=logout);
   $('#pv').onclick=()=>{day=shift(day,-1);update()};
   $('#nx').onclick=()=>{day=shift(day,1);update()};

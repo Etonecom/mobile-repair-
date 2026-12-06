@@ -2,14 +2,14 @@
 
 function authView(){
   const up=mode==='up';
-  app.innerHTML=`<div class="auth"><div class="auth-side"><div class="brand"><div class="mk">AM</div><div><b>A and M</b><span>Mobile Repair</span></div></div>
+  app.innerHTML=`<div class="auth"><div class="auth-side"><div class="brand">${mark()}<div><b>A and M</b><span>Mobile Repair</span></div></div>
   <div class="pitch"><h1>የሁለታችን የሱቅ ሒሳብ፣<br>በአንድ ቦታ።</h1><ul><li>${ic('chart',18)} ዕለታዊ፣ ሳምንታዊና ወርሃዊ ሪፖርት</li><li>${ic('user',18)} ለእያንዳንዳችን የራሳችን account</li><li>${ic('bell',18)} ማታ 3 ሰዓት የመዝጊያ ማስታወሻ (app ሲከፈት)</li></ul></div><div></div></div>
   <div class="auth-main"><h2 class="at">${up?'Account ክፈት':'እንኳን ደህና መጡ'}</h2><p class="as">${up?'ለራስህ user name እና passcode ምረጥ።':'ለመግባት user name እና passcode ሙላ።'}</p>
   <div class="seg"><button id="m1" class="${up?'':'on'}">ግባ</button><button id="m2" class="${up?'on':''}">ተመዝገብ</button></div>
   <label for="nm">User name</label><input id="nm" autocomplete="username" value="${esc(up?'':ls('sh_last')||'')}">
   <label for="p1">Passcode${up?' (ቢያንስ 4 ቁጥር)':''}</label><div class="pwrap"><input id="p1" type="password" inputmode="numeric" autocomplete="${up?'new-password':'current-password'}"><button type="button" class="x eye" aria-label="አሳይ / ደብቅ">${ic('eye',18)}</button></div>
   ${up?'<label for="p2">Passcode እንደገና</label><div class="pwrap"><input id="p2" type="password" inputmode="numeric"><button type="button" class="x eye" aria-label="አሳይ / ደብቅ">'+ic('eye',18)+'</button></div>':''}
-  <div class="err" id="err"></div><button class="w" id="go">${up?'Account ክፈት':'ግባ'}</button></div></div>`;
+  <div class="err" id="err"></div><button class="w" id="go">${up?'Account ክፈት':'ግባ'}</button>${credit()}</div></div>`;
   $('#m1').onclick=()=>{mode='in';authView()};$('#m2').onclick=()=>{mode='up';authView()};
   $('#go').onclick=up?signup:signin;
   app.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=b.parentNode.querySelector('input');i.type=i.type==='password'?'text':'password'});
