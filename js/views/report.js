@@ -37,6 +37,6 @@ function repView(){
   <div class="lbl">${days.map((x,i)=>`<span>${range===7||i%5===0?+x.s.slice(8):''}</span>`).join('')}</div>
   <p class="mu"><span class="in">■</span> ከአማካይ በላይ · <span class="draw">■</span> ከአማካይ በታች (አማካይ ${birr(avg)})</p>
   ${best.v>0?`<p><span class="in">${ic('up')}</span> ምርጥ ቀን፦ <b>${best.s}</b> (${birr(best.v)})<br><span class="out">${ic('down')}</span> ዝቅተኛ ቀን፦ <b>${worst.s}</b> (${birr(worst.v)})</p>`:'<p class="mu">ገና ገቢ አልተመዘገበም።</p>'}</div>${tbl}</div></div>`;
-  document.querySelectorAll('.mt tr[data-d]').forEach(r=>r.onclick=()=>{day=r.dataset.d;tab='today';update()});
+  document.querySelectorAll('.mt tr[data-d]').forEach(r=>r.onclick=()=>navTo('today',r.dataset.d));
   $('#r7').onclick=()=>{range=7;repView()};$('#r30').onclick=()=>{range=30;repView()};
 }
