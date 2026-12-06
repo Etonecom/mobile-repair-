@@ -1,0 +1,11 @@
+{
+  "name": "A and M Mobile Repair",
+  "short_name": "A&M Repair",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f3",
+  "theme_color": "#16181d",
+  "lang": "am",
+  "dir": "ltr",
+  "icons": []
+}

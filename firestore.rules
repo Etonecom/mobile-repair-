@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Replace this bootstrap rule with authenticated partner rules before production.
+    // Keeping the default closed prevents accidental public exposure of shop data.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

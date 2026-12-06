@@ -1,0 +1,12 @@
+{
+  "name": "mobile-repair",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A and M Mobile Repair income and expense ledger",
+  "scripts": {
+    "serve": "python3 -m http.server 3000",
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  }
+}
