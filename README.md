@@ -30,6 +30,8 @@ Script order in `index.html` matters (classic scripts share globals). Do not reo
 
 ## ማስታወሻ / Important
 
+- **Checks**: run `npm test` for pure ledger/date/escaping/ownership invariants; run `for f in js/*.js js/views/*.js; do node --check "$f"; done` and `git diff --check` before delivery.
+
 - **Database**: `js/db.js` connects to Firebase Cloud Firestore through the
   compatibility SDK. Copy `js/firebase-config.example.js` to `js/firebase-config.js`
   and add the Web app values from Firebase Console. The local config is ignored by Git.

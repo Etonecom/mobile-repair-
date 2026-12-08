@@ -5,10 +5,10 @@ function todayView(){
     $('#body').innerHTML=`<div id="miss"></div><div class="cols"><div class="col">
     <section class="card stat balance-card"><div class="section-head"><div><span class="eyebrow">${esc(me)} · ዛሬ</span><h2>የቀኑ ቀሪ</h2></div><span class="live-dot" title="የጋራ ውሂብ ሁኔታ"></span></div><div id="tsum"></div></section>
     <section class="card entry-card" id="frm"><div class="section-head"><div><span class="eyebrow">ፈጣን መዝገብ</span><h2>አዲስ መዝገብ</h2></div><span class="entry-state" id="entryState">ዝግጁ</span></div><div id="chips"></div>
-    <div class="typeseg"><button id="bi" class="in">${ic('plus',16)} ገቢ</button><button id="bo" class="out">${ic('minus',16)} ወጪ</button></div>
+    <div class="typeseg" role="group" aria-label="የመዝገብ ዓይነት"><button id="bi" class="in" aria-pressed="false">${ic('plus',16)} ገቢ</button><button id="bo" class="out" aria-pressed="false">${ic('minus',16)} ወጪ</button></div>
     <div class="amtwrap"><input id="amt" type="number" inputmode="decimal" placeholder="0" aria-label="መጠን"><span>ብር</span></div>
     <input id="note" placeholder="አጭር ማስታወሻ (አማራጭ) ለምሳሌ፦ ስክሪን ቀየርኩ" aria-label="ማስታወሻ">
-    <div class="lab">የክፍያ ዓይነት</div><div class="pays">${Object.keys(PAY).map(k=>`<button data-p="${k}">${PAY[k]}</button>`).join('')}</div>
+    <div class="lab" id="payLabel">የክፍያ ዓይነት</div><div class="pays" role="group" aria-labelledby="payLabel">${Object.keys(PAY).map(k=>`<button data-p="${k}" aria-pressed="false">${PAY[k]}</button>`).join('')}</div>
     <div class="err" id="err" aria-live="polite"></div><div class="row"><button class="w" id="add">መዝግብ</button><button class="g" id="cx" style="display:none">ተው</button></div></section>
     </div><div class="col"><section class="card records-card"><div class="section-head"><div><span class="eyebrow">የዛሬ እንቅስቃሴ</span><h2>የእኔ መዝገብ</h2></div><span class="record-count" id="recordCount"></span></div><div id="tl"></div><p class="hint">የሁለታችሁም ጠቅላላ በ "ሪፖርት" ይታያል።</p></section></div></div>`;
     $('#bi').onclick=()=>{type='in';tg()};$('#bo').onclick=()=>{type='out';tg()};
@@ -33,21 +33,21 @@ function todayView(){
   }
 }
 function tg(){
-  ['in','out'].forEach(t=>$('#b'+t[0]).classList.toggle('on',type===t));
-  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===pay));
+  ['in','out'].forEach(t=>{const b=$('#b'+t[0]);b.classList.toggle('on',type===t);b.setAttribute('aria-pressed',String(type===t))});
+  document.querySelectorAll('[data-p]').forEach(b=>{const on=b.dataset.p===pay;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
   $('#add').textContent=editId?'አስተካክል':'መዝግብ';$('#cx').style.display=editId?'':'none';
 }
 async function add(){
   const a=parseFloat($('#amt').value);if(!(a>0))return say('መጠን ሙላ');
-  const note=V('#note');$('#amt').value='';$('#note').value='';say('');
+  const note=V('#note');say('');
   setAddBusy(true);
   if(editId){
-    const id=editId,old=entries.find(e=>e.id===id);editId=null;tg();if(!old||!canEdit(old)){setAddBusy(false);return}
+    const id=editId,old=entries.find(e=>e.id===id);if(!old||!canEdit(old)){setAddBusy(false);return}
     const o=Object.assign({},old);delete o.id;
-    try{await db.collection('entries').doc(id).set(Object.assign({},o,{type,pay,amount:a,note}));bar('ተስተካከሏል',()=>db.collection('entries').doc(id).set(o))}catch(e){say('አልተስተካከለም')}finally{setAddBusy(false)}
+    try{await db.collection('entries').doc(id).set(Object.assign({},o,{type,pay,amount:a,note}));editId=null;$('#amt').value='';$('#note').value='';tg();bar('ተስተካከሏል',()=>db.collection('entries').doc(id).set(o))}catch(e){say('አልተስተካከለም፤ ውሂቡ እንዳለ ተቀምጧል')}finally{setAddBusy(false)}
     return;
   }
   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  try{await db.collection('entries').doc(id).set({type,pay,amount:a,note,by:me,uid,date:day,ts:Date.now()});bar('ተመዘገበ',()=>db.collection('entries').doc(id).delete())}catch(e){say('አልተቀመጠም፤ እንደገና ሞክር')}finally{setAddBusy(false)}
+  try{await db.collection('entries').doc(id).set({type,pay,amount:a,note,by:me,uid,date:day,ts:Date.now()});$('#amt').value='';$('#note').value='';bar('ተመዘገበ',()=>db.collection('entries').doc(id).delete())}catch(e){say('አልተቀመጠም፤ መረጃው እንዳይጠፋ እንደገና ሞክር')}finally{setAddBusy(false)}
 }
 function setAddBusy(b){const btn=$('#add'),state=$('#entryState');if(!btn)return;btn.disabled=b;btn.classList.toggle('is-busy',b);btn.innerHTML=b?'<span class="button-spinner"></span> በማስቀመጥ ላይ…':(editId?'አስተካክል':'መዝግብ');if(state)state.textContent=b?'በማስቀመጥ ላይ…':'ዝግጁ'}

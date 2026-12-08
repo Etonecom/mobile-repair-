@@ -7,5 +7,14 @@
   "theme_color": "#16181d",
   "lang": "am",
   "dir": "ltr",
-  "icons": []
+  "orientation": "portrait",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/mobile-repair-character.png",
+      "sizes": "1119x1406",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
