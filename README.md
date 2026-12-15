@@ -16,6 +16,7 @@ js/
   db.js               Firebase Firestore adapter  <-- the ONLY backend-specific file
   ui.js               Shared UI bits (error line, hero, empty state, undo bar)
   ledger.js           Data rules: totals, who may edit what, recurring expenses, delete
+  export.js           Excel export model and workbook download helper
   auth.js             Sign in / sign up / sign out
   views/
     today.js          Today tab (balance, entry form, my entries)
@@ -48,6 +49,7 @@ Script order in `index.html` matters (classic scripts share globals). Do not reo
   - `entries/<id>`          `{ type:'in'|'out', pay:'cash'|'tele'|'cbe'|'ebirr'|'other', amount, note, by, uid, date:'YYYY-MM-DD', ts }`
   - `shop/recurring`        `{ items:[{ id, note, amount, freq:'d'|'w'|'m', day, skip:[], last }], applied:{} }`
 - Entries with `type:'draw'` (old "personal expense") are read as `'out'`.
+- The Report tab includes **Excel አውጣ**, which downloads a workbook containing a combined monthly summary and one daily-summary sheet per month. Days with no entries are omitted from the exported detail sheets, and the 10,000-entry partial-cache warning is copied into the workbook when applicable.
 - The current passcodes are still client-hashed for compatibility with the first data model.
   Before production, migrate sign-in to Firebase Authentication and enforce partner access
   in Firestore and Storage rules.

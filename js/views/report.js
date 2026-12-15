@@ -22,7 +22,7 @@ function repView(){
   let ti=0,to=0,trs='';
   for(let k=lastD;k>=1;k--){const dt=ym+'-'+pad(k),o=dm[dt]||{i:0,o:0},has=dm[dt]!==undefined,n=o.i-o.o;ti+=o.i;to+=o.o;
     trs+=`<tr class="${has?'':'zero'}" data-d="${dt}" tabindex="0" role="button" aria-label="${dt} የቀን ሪፖርት"><td>${k}</td><td>${WD[new Date(dt+'T12:00:00').getDay()]} ${dt.slice(5)}<small>${eth(dt)}</small></td><td class="in">${has?f0(o.i):'—'}</td><td class="out">${has?f0(o.o):'—'}</td><td class="${sg(n)}">${has?f0(n):'—'}</td></tr>`}
-  const tbl=`<div class="card"><h2>የወር ሰንጠረዥ · ${ym}</h2><div class="tw"><table class="mt"><caption class="sr-only">የ${ym} ወር ዕለታዊ ገቢና ወጪ</caption><thead><tr><th>#</th><th>ቀን</th><th>ገቢ</th><th>ወጪ</th><th>ጠቅላላ</th></tr></thead><tbody><tr class="tot"><td></td><td>ድምር</td><td class="in">${f0(ti)}</td><td class="out">${f0(to)}</td><td class="${sg(ti-to)}">${f0(ti-to)}</td></tr>${trs||'<tr><td colspan="5">ገና ቀን የለም</td></tr>'}</tbody></table></div><p class="hint">በብር · ጠቅላላ = ገቢ − ወጪ · ረድፍ ሲነኩ ወደዚያ ቀን ይሄዳል</p></div>`;
+  const tbl=`<div class="card"><div class="row sp report-table-head"><h2 style="margin:0">የወር ሰንጠረዥ · ${ym}</h2><button id="exportXlsx" class="g export-btn" type="button" title="Excel አውጣ">${ic('download',16)} Excel አውጣ</button></div><div class="tw"><table class="mt"><caption class="sr-only">የ${ym} ወር ዕለታዊ ገቢና ወጪ</caption><thead><tr><th>#</th><th>ቀን</th><th>ገቢ</th><th>ወጪ</th><th>ጠቅላላ</th></tr></thead><tbody><tr class="tot"><td></td><td>ድምር</td><td class="in">${f0(ti)}</td><td class="out">${f0(to)}</td><td class="${sg(ti-to)}">${f0(ti-to)}</td></tr>${trs||'<tr><td colspan="5">ገና ቀን የለም</td></tr>'}</tbody></table></div><p class="hint">በብር · ጠቅላላ = ገቢ − ወጪ · ዜሮ መዝገብ ያላቸው ቀናት በExcel ዝርዝር ውስጥ አይገቡም</p></div>`;
   $('#body').innerHTML=`<div class="cols"><div class="col"><div class="card"><h2>የቀን ሪፖርት · የሁለታችሁም ጠቅላላ</h2><table>
   <tr><td>ጠቅላላ ገቢ</td><td class="in"><b>${birr(sum(dl,'in'))}</b></td></tr>
   <tr><td>ጠቅላላ ወጪ</td><td class="out"><b>${birr(sum(dl,'out'))}</b></td></tr>
@@ -39,5 +39,6 @@ function repView(){
   <p class="mu"><span class="in">■</span> ከአማካይ በላይ · <span class="draw">■</span> ከአማካይ በታች (አማካይ ${birr(avg)})</p>
   ${best.v>0?`<p><span class="in">${ic('up')}</span> ምርጥ ቀን፦ <b>${best.s}</b> (${birr(best.v)})<br><span class="out">${ic('down')}</span> ዝቅተኛ ቀን፦ <b>${worst.s}</b> (${birr(worst.v)})</p>`:'<p class="mu">ገና ገቢ አልተመዘገበም።</p>'}</div>${tbl}</div></div>`;
   document.querySelectorAll('.mt tr[data-d]').forEach(r=>{const go=()=>navTo('today',r.dataset.d);r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  const ex=$('#exportXlsx');if(ex)ex.onclick=exportExcel;
   $('#r7').onclick=()=>{range=7;repView()};$('#r30').onclick=()=>{range=30;repView()};
 }
