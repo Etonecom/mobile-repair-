@@ -49,7 +49,7 @@ Script order in `index.html` matters (classic scripts share globals). Do not reo
   - `entries/<id>`          `{ type:'in'|'out', pay:'cash'|'tele'|'cbe'|'ebirr'|'other', amount, note, by, uid, date:'YYYY-MM-DD', ts }`
   - `shop/recurring`        `{ items:[{ id, note, amount, freq:'d'|'w'|'m', day, skip:[], last }], applied:{} }`
 - Entries with `type:'draw'` (old "personal expense") are read as `'out'`.
-- The Report tab includes **Excel አውጣ**, which downloads a workbook containing a combined monthly summary and one daily-summary sheet per month. Days with no entries are omitted from the exported detail sheets, and the 10,000-entry partial-cache warning is copied into the workbook when applicable.
+- The Report tab includes **Excel አውጣ**, which downloads a workbook containing a combined monthly summary and one daily-summary sheet per month. Export loads the complete shared `entries` collection from Firestore in pages instead of exporting only the app's 10,000-entry screen cache. Days with no entries are omitted from the exported detail sheets.
 - The current passcodes are still client-hashed for compatibility with the first data model.
   Before production, migrate sign-in to Firebase Authentication and enforce partner access
   in Firestore and Storage rules.
